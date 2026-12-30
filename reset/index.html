@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset your password | Tickd!</title>
+<meta name="description" content="Choose a new password for your Tickd! account.">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+</head>
+<body>
+<header><a href="/"><img src="/icon.png" alt="" width="40" height="40">Tickd!</a></header>
+<main>
+<h1>Reset your password</h1>
+<div id="ready" hidden>
+<p>Tap the button to choose a new password in the app.</p>
+<p><a class="button" id="open" href="#">Open Tickd!</a></p>
+<p>Nothing happening? Open this page on the phone that has Tickd! installed.</p>
+</div>
+<p id="broken">This reset link is incomplete. In the app, tap Forgot password to get a new one, and open the link in the newest email.</p>
+<script>
+addEventListener('hashchange', () => location.reload()); // a second link opened in the same tab
+const token = location.hash.slice(1);
+if (/^[\w-]{20,}$/.test(token)) {
+  document.getElementById('open').href = 'tickd://reset-password?token_hash=' + token;
+  document.getElementById('ready').hidden = false;
+  document.getElementById('broken').hidden = true;
+}
+</script>
+</main>
+<footer><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="mailto:support@tickdapp.net">Contact</a></footer>
+</body>
+</html>
